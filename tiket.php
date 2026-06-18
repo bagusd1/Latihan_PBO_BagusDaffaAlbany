@@ -1,14 +1,12 @@
 <?php
 
 abstract class Tiket {
-    // Properti terenkapsulasi dengan access modifier 'protected'
     protected $id_tiket;
     protected $nama_film;
     protected $jadwal_tayang;
     protected $jumlah_kursi;
     protected $harga_dasar_tiket;
 
-    // Constructor untuk inisialisasi nilai (Opsional tapi sangat disarankan)
     public function __construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $harga_dasar_tiket) {
         $this->id_tiket = $id_tiket;
         $this->nama_film = $nama_film;
@@ -17,7 +15,22 @@ abstract class Tiket {
         $this->harga_dasar_tiket = $harga_dasar_tiket;
     }
 
-    // Metode abstrak yang wajib diimplementasikan oleh class turunannya (Child Class)
+    // ==========================================
+    // TAMBAHKAN KETIGA GETTER INI DI SINI
+    // ==========================================
+    public function getNamaFilm() {
+        return $this->nama_film;
+    }
+
+    public function getJadwalTayang() {
+        return $this->jadwal_tayang;
+    }
+
+    public function getJumlahKursi() {
+        return $this->jumlah_kursi;
+    }
+    // ==========================================
+
     abstract public function hitungTotalHarga();
     abstract public function tampilkanInfoFasilitas();
 }
