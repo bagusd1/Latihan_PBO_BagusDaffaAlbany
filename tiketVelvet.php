@@ -1,4 +1,5 @@
 <?php
+require_once 'tiket.php';
 // ==========================================
 // 3. SUBCLASS: TIKET VELVET
 // ==========================================
@@ -13,8 +14,10 @@ class TiketVelvet extends Tiket {
         $this->layananButler = $layananButler;
     }
 
+    // INI JUGA OVERRIDING DENGAN RUMUS BERBEDA
     public function hitungTotalHarga() {
-        return $this->jumlah_kursi * $this->harga_dasar_tiket;
+        $totalDasar = $this->jumlah_kursi * $this->harga_dasar_tiket;
+        return $totalDasar * 1.50; // Dikali 1.50 (Surcharge 50%)
     }
 
     public function tampilkanInfoFasilitas() {

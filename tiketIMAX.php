@@ -1,4 +1,5 @@
 <?php
+require_once 'tiket.php';
 // ==========================================
 // 2. SUBCLASS: TIKET IMAX
 // ==========================================
@@ -13,8 +14,10 @@ class TiketIMAX extends Tiket {
         $this->efekGerakFitur = $efekGerakFitur;
     }
 
+    // INI JUGA OVERRIDING DENGAN RUMUS BERBEDA
     public function hitungTotalHarga() {
-        return $this->jumlah_kursi * $this->harga_dasar_tiket;
+        $totalDasar = $this->jumlah_kursi * $this->harga_dasar_tiket;
+        return $totalDasar + 35000; // Ditambah 35 ribu
     }
 
     public function tampilkanInfoFasilitas() {

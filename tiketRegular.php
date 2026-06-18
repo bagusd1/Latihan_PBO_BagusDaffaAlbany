@@ -1,4 +1,5 @@
 <?php
+require_once 'tiket.php';
 // Pastikan abstract class Tiket sudah didefinisikan sebelumnya di file ini atau di-require
 
 // ==========================================
@@ -19,8 +20,9 @@ class tiketRegular extends Tiket {
     }
 
     // Implementasi metode abstrak
+    // INI ADALAH OVERRIDING
     public function hitungTotalHarga() {
-        return $this->jumlah_kursi * $this->harga_dasar_tiket;
+        return $this->jumlah_kursi * $this->harga_dasar_tiket; // Murni
     }
 
     public function tampilkanInfoFasilitas() {
